@@ -5892,7 +5892,7 @@
             }
           },
           "400": {
-            "description": "Invalid period or averageBy"
+            "description": "Invalid period, averageBy or address"
           },
           "500": {
             "description": "Internal Server Error"
@@ -6155,7 +6155,7 @@
             }
           },
           "400": {
-            "description": "Invalid period"
+            "description": "Invalid period or address"
           },
           "500": {
             "description": "Internal Server Error"
@@ -6237,7 +6237,7 @@
             }
           },
           "400": {
-            "description": "Invalid period"
+            "description": "Invalid period or address"
           },
           "500": {
             "description": "Internal Server Error"
