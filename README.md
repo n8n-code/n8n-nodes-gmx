@@ -13,7 +13,7 @@ Every time you connect n8n to gmx, you waste hours mapping endpoints, defining p
 
 **What if connecting n8n to gmx took 5 minutes, not half a day?**
 
-This node gives you **26+ resources** out of the box: **Yield**, **Whitelists**, **Trades**, **Tokens**, **Subaccounts**, and 21 more: with full CRUD operations, typed parameters, and zero manual configuration.
+This node gives you **23+ resources** out of the box: **Yield**, **Whitelists**, **Trades**, **Tokens**, **Stats**, and 18 more: with full CRUD operations, typed parameters, and zero manual configuration.
 
 ---
 
@@ -81,14 +81,6 @@ That's it. No configuration files. No code. It just works.
 
 - Get Tokens
 - Get Tokens Info
-
-</details>
-
-<details>
-<summary><b>Subaccounts</b> (2 operations)</summary>
-
-- Post Fetch Status
-- Post Prepare Approval
 
 </details>
 
@@ -183,18 +175,6 @@ That's it. No configuration files. No code. It just works.
 </details>
 
 <details>
-<summary><b>Order Transactions</b> (6 operations)</summary>
-
-- Post Prepare
-- Post Submit
-- Post Status
-- Post Edit Prepare
-- Post Cancel Prepare
-- Post Collateral Prepare
-
-</details>
-
-<details>
 <summary><b>Notifications</b> (4 operations)</summary>
 
 - Get Config
@@ -229,16 +209,6 @@ That's it. No configuration files. No code. It just works.
 
 - Get Usdg Boost Apr
 - Get Usdg Merkl Apr
-
-</details>
-
-<details>
-<summary><b>GMX Account</b> (4 operations)</summary>
-
-- Post Prepare Cross Chain Deposit
-- Post Prepare Cross Chain Withdraw
-- Post Submit Cross Chain Withdraw
-- Post Status Cross Chain Withdraw
 
 </details>
 

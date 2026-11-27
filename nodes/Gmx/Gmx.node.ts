@@ -3,7 +3,6 @@ import { yieldDescription } from './resources/yield';
 import { whitelistsDescription } from './resources/whitelists';
 import { tradesDescription } from './resources/trades';
 import { tokensDescription } from './resources/tokens';
-import { subaccountsDescription } from './resources/subaccounts';
 import { statsDescription } from './resources/stats';
 import { stakingDescription } from './resources/staking';
 import { riskOracleDescription } from './resources/risk-oracle';
@@ -15,12 +14,10 @@ import { performanceDescription } from './resources/performance';
 import { paxosTransitDescription } from './resources/paxos-transit';
 import { pairsDescription } from './resources/pairs';
 import { ordersDescription } from './resources/orders';
-import { orderTransactionsDescription } from './resources/order-transactions';
 import { notificationsDescription } from './resources/notifications';
 import { marketsDescription } from './resources/markets';
 import { jitDescription } from './resources/jit';
 import { incentivesDescription } from './resources/incentives';
-import { gmxAccountDescription } from './resources/gmx-account';
 import { buybackDescription } from './resources/buyback';
 import { balancesDescription } from './resources/balances';
 import { apyDescription } from './resources/apy';
@@ -80,11 +77,6 @@ export class Gmx implements INodeType {
 					"description": ""
 				},
 				{
-					"name": "Subaccounts",
-					"value": "Subaccounts",
-					"description": ""
-				},
-				{
 					"name": "Stats",
 					"value": "Stats",
 					"description": ""
@@ -140,11 +132,6 @@ export class Gmx implements INodeType {
 					"description": ""
 				},
 				{
-					"name": "Order Transactions",
-					"value": "Order Transactions",
-					"description": ""
-				},
-				{
 					"name": "Notifications",
 					"value": "Notifications",
 					"description": ""
@@ -162,11 +149,6 @@ export class Gmx implements INodeType {
 				{
 					"name": "Incentives",
 					"value": "Incentives",
-					"description": ""
-				},
-				{
-					"name": "GMX Account",
-					"value": "GMX Account",
 					"description": ""
 				},
 				{
@@ -196,7 +178,6 @@ export class Gmx implements INodeType {
 		...whitelistsDescription,
 		...tradesDescription,
 		...tokensDescription,
-		...subaccountsDescription,
 		...statsDescription,
 		...stakingDescription,
 		...riskOracleDescription,
@@ -208,12 +189,10 @@ export class Gmx implements INodeType {
 		...paxosTransitDescription,
 		...pairsDescription,
 		...ordersDescription,
-		...orderTransactionsDescription,
 		...notificationsDescription,
 		...marketsDescription,
 		...jitDescription,
 		...incentivesDescription,
-		...gmxAccountDescription,
 		...buybackDescription,
 		...balancesDescription,
 		...apyDescription,
