@@ -85,6 +85,30 @@ export const marketsDescription: INodeProperties[] = [
 							"url": "=/markets/values"
 						}
 					}
+				},
+				{
+					"name": "Get Market Book",
+					"value": "Get Market Book",
+					"action": "Get Market Book",
+					"description": "The order book the `book:<market>` WebSocket channel streams: levels from the market's price impact curve, from the\nminimum position size up to its available liquidity. Fees are not in the levels.",
+					"routing": {
+						"request": {
+							"method": "GET",
+							"url": "=/markets/book"
+						}
+					}
+				},
+				{
+					"name": "Get Market Candles",
+					"value": "Get Market Candles",
+					"action": "Get Market Candles",
+					"description": "Hourly or daily candles of a market with the volume GMX counts. OHLC are the oracle candles of the index token (the\npools of one coin share them); `volume` is the USD position size the bar's fills changed and `trades` their count,\nfrom the indexer. Bars ascend by open time; the newest one may still be forming.",
+					"routing": {
+						"request": {
+							"method": "GET",
+							"url": "=/markets/candles"
+						}
+					}
 				}
 			],
 			"default": ""
@@ -307,6 +331,197 @@ export const marketsDescription: INodeProperties[] = [
 					],
 					"operation": [
 						"Get Markets Values"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "GET /markets/book",
+			"name": "operation",
+			"type": "notice",
+			"typeOptions": {
+				"theme": "info"
+			},
+			"default": "",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"Get Market Book"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Market",
+			"name": "market",
+			"required": true,
+			"description": "Market token address",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "market",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"Get Market Book"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Depth",
+			"name": "depth",
+			"description": "Levels per side, every level when omitted",
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "depth",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"Get Market Book"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "GET /markets/candles",
+			"name": "operation",
+			"type": "notice",
+			"typeOptions": {
+				"theme": "info"
+			},
+			"default": "",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"Get Market Candles"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Market",
+			"name": "market",
+			"required": true,
+			"description": "Market token address",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "market",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"Get Market Candles"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Period",
+			"name": "period",
+			"required": true,
+			"description": "`1h` or `1d`",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "period",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"Get Market Candles"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Limit",
+			"name": "limit",
+			"description": "Bars, 1 to 1000, default 500",
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "limit",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"Get Market Candles"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "To",
+			"name": "to",
+			"description": "Unix milliseconds: bars opening at or before it, default now",
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "to",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"Get Market Candles"
 					]
 				}
 			}

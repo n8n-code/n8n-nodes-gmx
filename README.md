@@ -185,7 +185,7 @@ That's it. No configuration files. No code. It just works.
 </details>
 
 <details>
-<summary><b>Markets</b> (6 operations)</summary>
+<summary><b>Markets</b> (8 operations)</summary>
 
 - Get Markets
 - Get Markets Tickers
@@ -193,6 +193,8 @@ That's it. No configuration files. No code. It just works.
 - Get Markets Info
 - Get Markets Config
 - Get Markets Values
+- Get Market Book
+- Get Market Candles
 
 </details>
 
