@@ -2626,6 +2626,12 @@
           "maxLongPoolAmount": {
             "type": "string"
           },
+          "depositFeeFactorBalanceWasNotImproved": {
+            "type": "string"
+          },
+          "depositFeeFactorBalanceWasImproved": {
+            "type": "string"
+          },
           "withdrawalFeeFactorBalanceWasNotImproved": {
             "type": "string"
           },
@@ -3173,6 +3179,12 @@
             "type": "string"
           },
           "withdrawalFeeFactorBalanceWasNotImproved": {
+            "type": "string"
+          },
+          "depositFeeFactorBalanceWasImproved": {
+            "type": "string"
+          },
+          "depositFeeFactorBalanceWasNotImproved": {
             "type": "string"
           },
           "virtualMarketId": {
