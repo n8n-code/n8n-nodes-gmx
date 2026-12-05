@@ -179,6 +179,14 @@ export const statsDescription: INodeProperties[] = [
 					"value": "revenue.lp"
 				},
 				{
+					"name": "Revenue Buyback",
+					"value": "revenue.buyback"
+				},
+				{
+					"name": "Revenue Treasury",
+					"value": "revenue.treasury"
+				},
+				{
 					"name": "Trades Perps",
 					"value": "trades.perps"
 				},

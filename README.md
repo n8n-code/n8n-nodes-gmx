@@ -147,11 +147,12 @@ That's it. No configuration files. No code. It just works.
 </details>
 
 <details>
-<summary><b>Paxos Transit</b> (6 operations)</summary>
+<summary><b>Paxos Transit</b> (7 operations)</summary>
 
 - Get Routes
 - Get Fee Tier
 - Get Authorization
+- Get Price
 - Get Quote
 - Get Order
 - Get Orders

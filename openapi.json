@@ -1256,6 +1256,8 @@
           "fees.total",
           "revenue.protocol",
           "revenue.lp",
+          "revenue.buyback",
+          "revenue.treasury",
           "trades.perps",
           "trades.swaps",
           "users.active"
@@ -5180,9 +5182,9 @@
         ]
       }
     },
-    "/paxos/transit/orders/quote": {
+    "/paxos/transit/orders/price": {
       "get": {
-        "operationId": "GetQuote",
+        "operationId": "GetPrice",
         "responses": {
           "200": {
             "description": "Success",
@@ -5210,7 +5212,107 @@
             "description": "Bad Gateway - Paxos request failed"
           }
         },
-        "description": "Signed submitOrder calldata. feeTier=zeroFee needs a whitelisted address, USDC to USDG on this chain and available zero fee capacity.",
+        "description": "Fees and amount out that a quote for the same order would carry now, without the transaction.\nA price opens no quote, so poll it while the user fills the form and request orders/quote only on submit.\nfeeTier=zeroFee runs the same checks as the quote.",
+        "tags": [
+          "Paxos Transit"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "userAddress",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offerAsset",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "wantAsset",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offerAmount",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sourceChainId",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "destinationChainId",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "feeTier",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/TransitFeeTier"
+            }
+          }
+        ]
+      }
+    },
+    "/paxos/transit/orders/quote": {
+      "get": {
+        "operationId": "GetQuote",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaxosResponseBody"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - zero fee is not available for this route"
+          },
+          "403": {
+            "description": "Forbidden - userAddress is not whitelisted for zero fee"
+          },
+          "404": {
+            "description": "Not Found - Paxos Transit is not enabled on this chain"
+          },
+          "409": {
+            "description": "Conflict - zero fee is not available now"
+          },
+          "429": {
+            "description": "Too Many Requests - userAddress has too many open quotes, try again in a few minutes"
+          },
+          "502": {
+            "description": "Bad Gateway - Paxos request failed"
+          }
+        },
+        "description": "Signed submitOrder calldata. feeTier=zeroFee needs a whitelisted address, USDC to USDG on this chain and available zero fee capacity.\nA quote stays open until its order is submitted or its deadline passes, and Paxos limits open quotes per address.",
         "tags": [
           "Paxos Transit"
         ],

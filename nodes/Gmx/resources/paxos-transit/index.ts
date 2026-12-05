@@ -51,10 +51,22 @@ export const paxosTransitDescription: INodeProperties[] = [
 					}
 				},
 				{
+					"name": "Get Price",
+					"value": "Get Price",
+					"action": "Get Price",
+					"description": "Fees and amount out that a quote for the same order would carry now, without the transaction.\nA price opens no quote, so poll it while the user fills the form and request orders/quote only on submit.\nfeeTier=zeroFee runs the same checks as the quote.",
+					"routing": {
+						"request": {
+							"method": "GET",
+							"url": "=/paxos/transit/orders/price"
+						}
+					}
+				},
+				{
 					"name": "Get Quote",
 					"value": "Get Quote",
 					"action": "Get Quote",
-					"description": "Signed submitOrder calldata. feeTier=zeroFee needs a whitelisted address, USDC to USDG on this chain and available zero fee capacity.",
+					"description": "Signed submitOrder calldata. feeTier=zeroFee needs a whitelisted address, USDC to USDG on this chain and available zero fee capacity.\nA quote stays open until its order is submitted or its deadline passes, and Paxos limits open quotes per address.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -350,6 +362,209 @@ export const paxosTransitDescription: INodeProperties[] = [
 					],
 					"operation": [
 						"Get Authorization"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "GET /paxos/transit/orders/price",
+			"name": "operation",
+			"type": "notice",
+			"typeOptions": {
+				"theme": "info"
+			},
+			"default": "",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Paxos Transit"
+					],
+					"operation": [
+						"Get Price"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "User Address",
+			"name": "userAddress",
+			"required": true,
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "userAddress",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Paxos Transit"
+					],
+					"operation": [
+						"Get Price"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Offer Asset",
+			"name": "offerAsset",
+			"required": true,
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "offerAsset",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Paxos Transit"
+					],
+					"operation": [
+						"Get Price"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Want Asset",
+			"name": "wantAsset",
+			"required": true,
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "wantAsset",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Paxos Transit"
+					],
+					"operation": [
+						"Get Price"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Offer Amount",
+			"name": "offerAmount",
+			"required": true,
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "offerAmount",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Paxos Transit"
+					],
+					"operation": [
+						"Get Price"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Source Chain ID",
+			"name": "sourceChainId",
+			"required": true,
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "sourceChainId",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Paxos Transit"
+					],
+					"operation": [
+						"Get Price"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Destination Chain ID",
+			"name": "destinationChainId",
+			"required": true,
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "destinationChainId",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Paxos Transit"
+					],
+					"operation": [
+						"Get Price"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Fee Tier",
+			"name": "feeTier",
+			"default": "zeroFee",
+			"type": "options",
+			"options": [
+				{
+					"name": "Zero Fee",
+					"value": "zeroFee"
+				},
+				{
+					"name": "Standard Fee",
+					"value": "standardFee"
+				}
+			],
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "feeTier",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Paxos Transit"
+					],
+					"operation": [
+						"Get Price"
 					]
 				}
 			}
